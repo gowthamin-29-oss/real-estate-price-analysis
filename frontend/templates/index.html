@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real Estate Price Analysis | Team 18</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div><p class="eyebrow">FDE MINI PROJECT · TEAM 18</p><h1>Real Estate Price Analysis</h1>
+<p class="sub">Explore property prices by city, area, bedrooms and property type.</p></div></header>
+<main>
+  <section class="cards">
+    <article><span>Total properties</span><strong>{{ "{:,}".format(stats.total) }}</strong></article>
+    <article><span>Average property price</span><strong>₹{{ "{:,.0f}".format(stats.avg_price or 0) }}</strong></article>
+    <article><span>Average area</span><strong>{{ "{:,.0f}".format(stats.avg_area or 0) }} sq.ft.</strong></article>
+    <article><span>Cities covered</span><strong>{{ stats.cities }}</strong></article>
+  </section>
+  <section class="section"><h2>Visual analysis</h2><p class="muted">Four charts generated from the cleaned dataset.</p>
+    {% if chart_exists %}<div class="chart-grid">
+      {% for chart in charts %}<article class="chart"><img src="{{ url_for('static', filename=chart) }}" alt="{{ chart }}"><p>{{ chart.replace('_',' ').replace('.png','').title() }}</p></article>{% endfor %}
+    </div>{% else %}<p>Charts not found. Run the preprocessing script.</p>{% endif %}
+  </section>
+  <section class="section"><h2>SQL insights</h2>
+    <h3>Average price by city</h3><div class="table-wrap"><table><tr><th>City</th><th>Average price (₹)</th></tr>
+    {% for r in city_data %}<tr><td>{{ r.city }}</td><td>{{ "{:,.0f}".format(r.avg_price) }}</td></tr>{% endfor %}</table></div>
+    <h3>Property type distribution</h3><div class="table-wrap"><table><tr><th>Property type</th><th>Listings</th></tr>
+    {% for r in type_data %}<tr><td>{{ r.property_type }}</td><td>{{ r.total }}</td></tr>{% endfor %}</table></div>
+    <h3>Top localities by average price</h3><div class="table-wrap"><table><tr><th>City</th><th>Locality</th><th>Average price (₹)</th><th>Listings</th></tr>
+    {% for r in top_locations %}<tr><td>{{ r.city }}</td><td>{{ r.location }}</td><td>{{ "{:,.0f}".format(r.avg_price) }}</td><td>{{ r.total }}</td></tr>{% endfor %}</table></div>
+  </section>
+  <footer>Team 18 · Real Estate Price Analysis · Replace demo data with a cited real dataset before submission.</footer>
+</main>
+</body></html>
